@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sumedha 💖 Be My Valentine</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 45px 60px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      z-index: 2;
+      animation: popIn 1s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff2e63;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 17px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255,75,43,0.4);
+    }
+
+    #no {
+      background: #e0e0e0;
+      position: absolute;
+      left: 150px;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      10% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Romantic Music -->
+  <audio id="music" loop>
+    <source src="romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Sumedha 💖</h1>
+    <p>
+      From the moment you smile 🌸<br>
+      The world feels brighter ✨<br><br>
+      So Sumedha…<br>
+      Will you be <b>my Valentine</b>? 💘
+    </p>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">YES 😍</button>
+      <button id="no">NO 🙃</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const music = document.getElementById("music");
+
+    // Moving NO button
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 320 - 160;
+      const y = Math.random() * 140 - 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 400);
+
+    // YES click
+    function yesClicked() {
+      music.play();
+
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          width:100vw;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          text-align:center;
+          background: radial-gradient(circle, #ff9a9e, #fad0c4);
+          font-family:'Segoe UI', sans-serif;
+        ">
+          <h1 style="font-size:48px;color:#ff2e63;">
+            Sumedha said YES!!! 💘🎉
+          </h1>
+          <p style="font-size:22px;">
+            Sumedha, you are officially<br>
+            <b>my Valentine</b> 🌸💕<br><br>
+            This just became my favorite moment ever.
+          </p>
+          <div style="font-size:40px;">💖🎊💖🎊💖</div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
